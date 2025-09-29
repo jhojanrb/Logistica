@@ -73,6 +73,7 @@ public class RegistroController {
         String nombre = nombreField.getText();
         String correo = emailField.getText();
         String password = passwordField.getText();
+        String passwordConfirm = confirmPasswordField.getText();
         String telefono = telefonoField.getText();
 
         Usuario nuevoUsuario = new Usuario("U3", nombre, correo, password, telefono, Rol.USUARIO);

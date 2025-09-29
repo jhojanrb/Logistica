@@ -147,5 +147,11 @@ public class LoginController {
     }
 
     public void handleForgotPassword(ActionEvent actionEvent) {
+
+        // Listar todos los usuarios (quemados + nuevos)
+        System.out.println("Usuarios en el sistema:");
+        for (Usuario u : usuarioService.listarUsuarios()) {
+            System.out.println(u.getIdUsuario() + " - " + u.getNombre() + " - " + u.getCorreo());
+        }
     }
 }
