@@ -1,6 +1,7 @@
 package Controller;
 
 
+import Model.Sesion;
 import Model.Usuario;
 import Service.UsuarioService;
 import javafx.event.ActionEvent;
@@ -65,8 +66,10 @@ public class LoginController {
         Usuario usuario = usuarioService.login(correo, password);
 
         if (usuario != null) {
+
+            Sesion.getInstance().setUsuarioActual(usuario);
             lblMensaje.setText("Bienvenido " + usuario.getNombre());
-            System.out.println(usuario.getNombre() + " Bienvenido");
+            System.out.println(usuario.getNombre() + " Bienvenido " + usuario.getRol());
 
             if (usuario.getRol() == Model.Enum.Rol.ADMIN) {
                 // TODO: abrir vista admin.fxml
@@ -76,7 +79,7 @@ public class LoginController {
                     Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
 
                     Stage stage = new Stage();
-                    stage.setTitle("Añadir Cliente");
+                    stage.setTitle("Home Administrador");
                     stage.setMaximized(false);
                     stage.setScene(scene);
                     stage.show();
@@ -93,6 +96,26 @@ public class LoginController {
 
             } else {
                 // TODO: abrir vista usuario.fxml
+
+                try {
+                    FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("user-home.fxml"));
+                    Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
+
+                    Stage stage = new Stage();
+                    stage.setTitle("Home Usuario");
+                    stage.setMaximized(false);
+                    stage.setScene(scene);
+                    stage.show();
+
+                    // Cerrar la ventana de login
+                    Stage loginStage = (Stage) btnIniciarSesion.getScene().getWindow();
+                    loginStage.close();
+
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+
             }
 
         } else {
@@ -102,6 +125,25 @@ public class LoginController {
     }
 
     public void handleRegister(ActionEvent actionEvent) {
+
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("registro.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 1280, 720);
+
+            Stage stage = new Stage();
+            stage.setTitle("Registro");
+            stage.setMaximized(false);
+            stage.setScene(scene);
+            stage.show();
+
+            // Cerrar la ventana de login
+            Stage loginStage = (Stage) linkRegistrarse.getScene().getWindow();
+            loginStage.close();
+
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void handleForgotPassword(ActionEvent actionEvent) {

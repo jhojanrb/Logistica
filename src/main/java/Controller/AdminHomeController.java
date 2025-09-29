@@ -1,5 +1,8 @@
 package Controller;
 
+import Model.Sesion;
+import Model.Usuario;
+import Service.UsuarioService;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.chart.BarChart;
@@ -76,6 +79,19 @@ public class AdminHomeController {
 
     @FXML
     private VBox usersContent;
+
+
+    @FXML
+    public void initialize() {
+
+        Usuario usuario = Sesion.getInstance().getUsuarioActual();
+        if (usuario != null) {
+            adminNameLabel.setText("Bienvenido " + usuario.getNombre());
+        }else{
+            adminNameLabel.setText("Sin sesion");
+        }
+
+    }
 
     @FXML
     void handleLogout(ActionEvent event) {

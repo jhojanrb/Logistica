@@ -3,7 +3,6 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
@@ -115,15 +114,7 @@
                                 </VBox>
 
                                 <!-- Checkbox recordar sesión -->
-                                <HBox alignment="CENTER_LEFT">
-                                    <children>
-                                        <CheckBox fx:id="cbRecordarSesion" mnemonicParsing="false" text="Recordar sesión" textFill="#7f8c8d">
-                                            <font>
-                                                <Font size="13.0" />
-                                            </font>
-                                        </CheckBox>
-                                    </children>
-                                </HBox>
+                                <HBox alignment="CENTER_LEFT" />
 
                                 <!-- Botón de iniciar sesión -->
                                 <Button fx:id="btnIniciarSesion" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogin" prefHeight="45.0" style="-fx-background-color: #667eea; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-weight: bold; -fx-font-size: 16;" text="Iniciar Sesión">
